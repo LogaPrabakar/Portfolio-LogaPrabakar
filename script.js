@@ -69,16 +69,16 @@ const researchPapers = [
    ======================================== */
 const experience = [
   // Sample entry — replace with your actual company details:
- /* {
-    type: "Full-Time", // optional label (defaults to "Full-Time")
-    status: "Current", // optional: shows a green badge (leave "" for past roles)
-    company: "Sample Tech Solutions Pvt. Ltd.",
-    role: "Associate Cybersecurity Engineer",
-    duration: "Dec 2026 - Present",
-    description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
-    skills: ["Cybersecurity", "Networking", "Linux", "Python"],
-    logo: "https://placehold.co/120x120/0f766e/ffffff?text=ST", // replace with your company logo URL
-  }, */
+  {
+    // type: "Full-Time", // optional label (defaults to "Full-Time")
+    // status: "Current", // optional: shows a green badge (leave "" for past roles)
+    company: "Infinite Computer Solutions",
+    role: "Tech Support",
+    // duration: "Dec 2026 - Present",
+    // description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
+    skills: ["Cybersecurity", "Networking", "OS", "Cloud"], //,"Hardware/Software Troubleshooting", "Ticketing/Documentation","Python",
+    logo: "https://media.licdn.com/dms/image/v2/D560BAQGkLZR5zzAI3g/company-logo_200_200/B56aI75C4DKsAM-/0/1796301139663/infinite_computer_solutions_logo?e=2147483647&v=beta&t=aWtbRUykwa_yagQ_AzbitNZIKGUiDbYD0dUOaXfu8lI", // replace with your company logo URL
+  },
 ];
 
 const internships = [
@@ -266,6 +266,12 @@ const projects = [
 
 const achievements = [
   {
+    title: "Paper Presentation",
+    organization: "Karpagam College of Engineering",
+    date: "2024",
+    description: "2nd Place in Paper Presentation with cash prize of Rs 750",
+  },
+  {
     title: "Capture The Flag (CTF) Hackathon",
     organization: "Sri Eshwar College of Engineering",
     date: "2024",
@@ -302,13 +308,13 @@ const achievements = [
    ======================================== */
 const leadership = [
   // Sample entries — replace with your actual leadership events & image URLs:
-   {
+  {
     eventName: "NSS - National Service Scheme",
     date: "March 2024",
     position: "Event Organizer & Finance Management",
     image: "https://www.manoramayearbook.in/content/dam/yearbook/learn/world/images/2022/sept/nss.jpg", // replace with your event image URL
   },
-    {
+  {
     eventName: "Tamil Mandram - THIRAN'25",
     date: "February 2025",
     position: "Volunteer & Overall Coordinator",
@@ -320,31 +326,31 @@ const leadership = [
     position: "Member",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV2j24qiiwu2003evZToghfCT_NaJMBq0Ec7E8iRo_dw&s=10", // replace with your event image URL
   },
-    {
+  {
     eventName: "World of Networkig Catalyst'25",
     date: "August 2025",
     position: "Trainer & Host",
     image: "https://thrivenextgen.com/wp-content/uploads/AdobeStock_162765779_45-scaled.webp", // replace with your event image URL
   },
-    {
+  {
     eventName: "Tamil Mandram - THIRAN'26",
     date: "February 2026",
     position: "Event Organizer & Overall Coordinator",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
   },
-    {
+  {
     eventName: "Sports - DHRONA'26",
     date: "February 2026",
     position: "Event Organizer and Trainer",
     image: "https://upload.wikimedia.org/wikipedia/commons/4/40/Silambam_vector.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", // replace with your event image URL
   },
-    {
+  {
     eventName: "CTF Hackathon",
     date: "April 2026",
     position: "Event Organizer",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvs6wqb3huBvWZ0uxoCc4OUopVVkLBFyrkVVWS1wNSe487Fxx4F1Popa8&s=10", // replace with your event image URL
   },
-   {
+  {
     eventName: "Cybersecurity COE",
     date: "September 2026",
     position: "Project Evaluator",
@@ -356,12 +362,12 @@ const leadership = [
     position: "Event Organizer",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
   }, */
-   /* {
-    eventName: "Tamil Mandram",
-    date: "October 2024",
-    position: "Event Organizer",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
-  }, */
+  /* {
+   eventName: "Tamil Mandram",
+   date: "October 2024",
+   position: "Event Organizer",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
+ }, */
 ];
 
 /* ========================================
@@ -370,7 +376,7 @@ const leadership = [
 const freelancingProjects = [
   // Sample entries — replace with your actual freelance projects:
   // Note: `image` and `productUrl` (live link) are both optional; leave "" to hide.
-   {
+  {
     name: "Financial Audit & Data Management – Total Energy Gas Agency",
     work: "Performed financial auditing and data verification for a gas agency using Microsoft Excel and Tally. Worked with financial records, transaction data, account reconciliation, error identification, and data accuracy checks to support reliable financial reporting.",
     duration: "8 days",
@@ -378,13 +384,13 @@ const freelancingProjects = [
     image: "https://365financialanalyst.com/wp-content/uploads/2021/08/Audit-Reports_thumb-1024x683.jpg", // replace with your preview image URL
     // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
-   {
+  {
     name: "Chit Fund Management Software",
     work: "Designed and developed a responsive web-based platform for managing chit fund operations, featuring member management, payment tracking, financial records, and an intuitive user interface.",
     duration: "2 Weeks",
     stack: ["MongoDB", "Express.js", "React.js", "Node.js"],
     image: "https://www.globalbizsoft.in/images/it_service/Chit-Fund-Software.jpg", // replace with your preview image URL
-   // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
+    // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
   {
     name: "CTF Platform",
@@ -394,22 +400,22 @@ const freelancingProjects = [
     image: "https://kodestree.com/wp-content/uploads/2026/09/ctf-training-course-113222604129453m-53388527722811_m-1.webp", // replace with your preview image URL
     // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
-    /*{
-    name: "Website Security Audit & Hardening",
-    work: "Performed vulnerability assessment, fixed common OWASP issues, configured security headers, and delivered a remediation report.",
-    duration: "1 Week",
-    stack: ["Cybersecurity", "OWASP", "Linux", "Python"],
-    image: "https://placehold.co/800x450/181e26/3ddc97?text=Security+Audit+%26+Hardening", // replace with your preview image URL
-    productUrl: "", // optional: leave "" if there is no hosted link
-  },*/
-     /*{
-    name: "Website Security Audit & Hardening",
-    work: "Performed vulnerability assessment, fixed common OWASP issues, configured security headers, and delivered a remediation report.",
-    duration: "1 Week",
-    stack: ["Cybersecurity", "OWASP", "Linux", "Python"],
-    image: "https://placehold.co/800x450/181e26/3ddc97?text=Security+Audit+%26+Hardening", // replace with your preview image URL
-    productUrl: "", // optional: leave "" if there is no hosted link
-  },*/
+  /*{
+  name: "Website Security Audit & Hardening",
+  work: "Performed vulnerability assessment, fixed common OWASP issues, configured security headers, and delivered a remediation report.",
+  duration: "1 Week",
+  stack: ["Cybersecurity", "OWASP", "Linux", "Python"],
+  image: "https://placehold.co/800x450/181e26/3ddc97?text=Security+Audit+%26+Hardening", // replace with your preview image URL
+  productUrl: "", // optional: leave "" if there is no hosted link
+},*/
+  /*{
+ name: "Website Security Audit & Hardening",
+ work: "Performed vulnerability assessment, fixed common OWASP issues, configured security headers, and delivered a remediation report.",
+ duration: "1 Week",
+ stack: ["Cybersecurity", "OWASP", "Linux", "Python"],
+ image: "https://placehold.co/800x450/181e26/3ddc97?text=Security+Audit+%26+Hardening", // replace with your preview image URL
+ productUrl: "", // optional: leave "" if there is no hosted link
+},*/
 ];
 
 /* ========================================
@@ -644,9 +650,12 @@ const state = {
   layout: "split", // "split" | "list" | "grid"
   selectedId: null,
   mobileDetailOpen: false,
+  mobileListScrollY: 0,
   search: "",
   activeTag: "",
 };
+
+const isMobileViewport = () => window.matchMedia("(max-width: 820px)").matches;
 
 /* --- Filtering --- */
 function getFilteredItems(view = state.view) {
@@ -688,6 +697,10 @@ function getFilteredItems(view = state.view) {
 /* --- Chrome Updates (Sidebar counts, Tags, Tabs, Toolbar) --- */
 function updateStaticChrome() {
   $("#topbar-avatar").src = portfolioData.profileImage || "/profile.jpg";
+  const drawerAvatar = $("#drawer-avatar");
+  if (drawerAvatar) drawerAvatar.src = portfolioData.profileImage || "/profile.jpg";
+  const drawerName = $("#drawer-name");
+  if (drawerName) drawerName.textContent = portfolioData.name;
   $("#footer-name").textContent = portfolioData.name;
   $("#year").textContent = new Date().getFullYear();
   $("#rail-linkedin-link").href = portfolioData.linkedin;
@@ -763,8 +776,9 @@ function updateToolbar(itemCount = 0) {
   }
 
   $("#layout-switcher").hidden = !isCollection;
+  const effectiveLayout = isMobileViewport() && state.layout === "split" ? "list" : state.layout;
   $$("#layout-switcher [data-layout]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.layout === state.layout);
+    b.classList.toggle("active", b.dataset.layout === effectiveLayout);
   });
 
   const hasFilter = Boolean(state.search.trim() || state.activeTag);
@@ -1015,6 +1029,11 @@ function renderMailRow(item, selectable = true) {
           ${extraTags}
         </div>
       </div>
+      <span class="row-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="9 6 15 12 9 18" />
+        </svg>
+      </span>
     </button>`;
 }
 
@@ -1167,6 +1186,10 @@ function navigateTo(view, push = true, preselectId = null) {
   closeMobileSidebar();
   render();
 
+  if (isMobileViewport()) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   if (push) history.pushState({ view }, "", `#${view}`);
 }
 
@@ -1183,19 +1206,35 @@ function closeTab(key) {
   }
 }
 
-/* --- Mobile Sidebar Drawer --- */
+/* --- Mobile Sidebar Drawer & Search Toggle --- */
 function openMobileSidebar() {
   $("#sidebar").classList.add("is-open");
   $("#sidebar-backdrop").hidden = false;
+  document.body.classList.add("modal-open");
 }
 
 function closeMobileSidebar() {
   $("#sidebar").classList.remove("is-open");
   $("#sidebar-backdrop").hidden = true;
+  if ($("#appointment-modal")?.hidden) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+function setMobileSearchOpen(open) {
+  const topbar = $(".topbar");
+  const btn = $("#mobile-search-btn");
+  if (!topbar || !btn) return;
+  topbar.classList.toggle("is-search-open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  if (open) {
+    setTimeout(() => $("#global-search")?.focus(), 40);
+  }
 }
 
 /* --- Appointment Modal (Formspree) --- */
 function openAppointmentModal() {
+  closeMobileSidebar();
   if (portfolioData.appointmentUrl) {
     window.open(portfolioData.appointmentUrl, "_blank", "noopener");
     return;
@@ -1356,15 +1395,25 @@ function initEvents() {
 
     const selectEl = e.target.closest("[data-select-id]");
     if (selectEl) {
+      if (isMobileViewport() && !state.mobileDetailOpen) {
+        state.mobileListScrollY = window.scrollY;
+      }
       state.selectedId = selectEl.dataset.selectId;
       state.mobileDetailOpen = true;
       render();
+      if (isMobileViewport()) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
       return;
     }
 
     if (e.target.closest("#detail-back-btn")) {
       state.mobileDetailOpen = false;
-      return render();
+      render();
+      if (isMobileViewport()) {
+        window.scrollTo({ top: state.mobileListScrollY || 0, behavior: "instant" });
+      }
+      return;
     }
 
     const go = e.target.closest("[data-go]");
@@ -1396,9 +1445,21 @@ function initEvents() {
     e.currentTarget.setAttribute("aria-expanded", String(open));
   });
 
-  // Mobile drawer
+  // Mobile drawer & search bar
   $("#mobile-menu-btn").addEventListener("click", openMobileSidebar);
+  $("#mobile-sidebar-close")?.addEventListener("click", closeMobileSidebar);
   $("#sidebar-backdrop").addEventListener("click", closeMobileSidebar);
+  $("#mobile-search-btn")?.addEventListener("click", () => {
+    const isOpen = $(".topbar")?.classList.contains("is-search-open");
+    setMobileSearchOpen(!isOpen);
+  });
+
+  // Keep layout switcher active state accurate across desktop/mobile resize
+  window.addEventListener("resize", () => {
+    const effectiveView = state.search.trim() && !VIEW_META[state.view]?.collection ? "all" : state.view;
+    const items = VIEW_META[effectiveView]?.collection ? getFilteredItems(effectiveView).length : 0;
+    updateToolbar(items);
+  });
 
   // Search input
   const searchInput = $("#global-search");
