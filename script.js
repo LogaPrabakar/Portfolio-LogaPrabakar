@@ -309,7 +309,7 @@ const leadership = [
     image: "https://www.manoramayearbook.in/content/dam/yearbook/learn/world/images/2022/sept/nss.jpg", // replace with your event image URL
   },
     {
-    eventName: "Tamil Mandram",
+    eventName: "Tamil Mandram - THIRAN'25",
     date: "February 2025",
     position: "Volunteer & Overall Coordinator",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
@@ -327,7 +327,7 @@ const leadership = [
     image: "https://thrivenextgen.com/wp-content/uploads/AdobeStock_162765779_45-scaled.webp", // replace with your event image URL
   },
     {
-    eventName: "Tamil Mandram - Kavithanjali",
+    eventName: "Tamil Mandram - THIRAN'26",
     date: "February 2026",
     position: "Event Organizer & Overall Coordinator",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
