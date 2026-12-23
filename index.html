@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Loga Prabakar V S — Portfolio</title>
+  <meta name="description"
+    content="Interactive workspace portfolio of Loga Prabakar V S: projects, internships, certificates, research, freelancing, and achievements." />
+  <meta property="og:title" content="Loga Prabakar V S — Portfolio" />
+  <meta property="og:description"
+    content="Projects, internships, certificates, research, freelancing, and achievements in an interactive mail-style workspace." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div class="shell" id="app-shell">
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="brand-mark" id="brand-trigger" title="Go to Home">
+          <span class="brand-title" id="topbar-title">Portfolio</span>
+        </div>
+      </div>
+
+      <!-- Open Tabs Strip (Zoho-style white active tab merging into workspace) -->
+      <div class="tabs-bar" id="tabs-bar" role="tablist" aria-label="Open sections"></div>
+
+      <!-- Global Search & Profile Actions -->
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <span class="search-scope" id="search-scope">All</span>
+          <input id="global-search" type="search" placeholder="Search ( / )" autocomplete="off"
+            aria-label="Search portfolio" />
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <button class="avatar-btn" type="button" data-go="about" title="About Me" aria-label="About Me">
+          <img id="topbar-avatar" src="/profile.jpg" alt="Profile" />
+          <span class="online-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN APP BODY ==================== -->
+    <div class="workspace-grid">
+      <!-- Backdrop for mobile drawer -->
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <!-- Left App Icon Rail -->
+      <aside class="app-rail" aria-label="Quick Apps">
+        <button class="rail-item active" type="button" data-go="home" data-rail="home" title="Portfolio Home">
+          <span class="rail-ico ico-blue">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 1l6 4.5L18 7H6z" />
+            </svg>
+          </span>
+          <span class="rail-label">Home</span>
+        </button>
+        <button class="rail-item" type="button" id="rail-calendar-btn" title="Book Appointment">
+          <span class="rail-ico ico-purple">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+          </span>
+          <span class="rail-label">Book</span>
+        </button>
+        <button class="rail-item" type="button" data-go="projects" data-rail="projects" title="Projects">
+          <span class="rail-ico ico-green">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="5 12 10 17 19 7" />
+            </svg>
+          </span>
+          <span class="rail-label">Projects</span>
+        </button>
+        <button class="rail-item" type="button" data-go="research" data-rail="research" title="Research">
+          <span class="rail-ico ico-amber">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </span>
+          <span class="rail-label">Research</span>
+        </button>
+        <button class="rail-item" type="button" data-go="contact" data-rail="contact" title="Contact">
+          <span class="rail-ico ico-terra">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+            </svg>
+          </span>
+          <span class="rail-label">Contact</span>
+        </button>
+        <button class="rail-item" type="button" data-go="freelancing" data-rail="freelancing" title="Freelancing">
+          <span class="rail-ico ico-crimson">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M2 20h20" />
+            </svg>
+          </span>
+          <span class="rail-label">Freelance</span>
+        </button>
+        <div class="rail-divider"></div>
+        <button class="rail-item" type="button" data-go="connect" data-rail="connect" title="Connect With Me">
+          <span class="rail-ico ico-slate">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+            </svg>
+          </span>
+          <span class="rail-label">Connect</span>
+        </button>
+      </aside>
+
+      <!-- Dark Folder Sidebar -->
+      <nav class="sidebar" id="sidebar" aria-label="Portfolio folders">
+        <!-- Yellow "New Mail"-style Split Action Button -->
+        <div class="compose-wrap">
+          <div class="compose-split">
+            <button class="compose-main" id="compose-book-btn" type="button">Book Meeting</button>
+            <button class="compose-caret" id="compose-menu-btn" type="button" aria-label="More actions"
+              aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+          <div class="compose-dropdown" id="compose-dropdown" hidden>
+            <button type="button" id="dd-book-btn">Fix an Appointment</button>
+            <button type="button" data-go="freelancing">View Freelancing Work</button>
+            <button type="button" data-go="contact">Go to Contact</button>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div class="nav-group">
+            <div class="nav-group-head">
+              <span>Streams</span>
+            </div>
+            <button class="nav-link active" type="button" data-go="home">
+              <span class="nav-link-text">Home</span>
+            </button>
+            <button class="nav-link" type="button" data-go="all">
+              <span class="nav-link-text">All items</span>
+              <span class="nav-count" id="count-all">0</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-head">
+              <span>Folders</span>
+            </div>
+            <button class="nav-link" type="button" data-go="about">
+              <span class="nav-link-text">About Me</span>
+            </button>
+            <button class="nav-link" type="button" data-go="experience">
+              <span class="nav-link-text">Experience</span>
+              <span class="nav-count" id="count-experience">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="internships">
+              <span class="nav-link-text">Internships</span>
+              <span class="nav-count" id="count-internships">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="certificates">
+              <span class="nav-link-text">Certificates</span>
+              <span class="nav-count" id="count-certificates">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="projects">
+              <span class="nav-link-text">Projects</span>
+              <span class="nav-count" id="count-projects">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="research">
+              <span class="nav-link-text">Research</span>
+              <span class="nav-count" id="count-research">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="achievements">
+              <span class="nav-link-text">Achievements</span>
+              <span class="nav-count" id="count-achievements">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="leadership">
+              <span class="nav-link-text">Leadership</span>
+              <span class="nav-count" id="count-leadership">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="freelancing">
+              <span class="nav-link-text">Freelancing</span>
+              <span class="nav-count" id="count-freelancing">0</span>
+            </button>
+            <button class="nav-link" type="button" data-go="connect">
+              <span class="nav-link-text">Connect</span>
+            </button>
+            <button class="nav-link" type="button" data-go="contact">
+              <span class="nav-link-text">Contact</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-head">
+              <span>Tags</span>
+            </div>
+            <div class="sidebar-tags" id="sidebar-tags"></div>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-head">
+              <span>Views</span>
+            </div>
+            <button class="nav-link" type="button" data-go="published">
+              <span class="nav-link-text">Published</span>
+              <span class="nav-count" id="count-published">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main White Content Area -->
+      <main class="main-pane" id="main-pane">
+        <!-- Folder Header & Toolbar -->
+        <div class="content-toolbar">
+          <div class="toolbar-top">
+            <div class="folder-heading">
+              <h1 id="view-heading">Home</h1>
+              <span class="folder-badge" id="view-badge" hidden>0</span>
+            </div>
+            <div class="layout-switcher" id="layout-switcher" role="group" aria-label="View layout" hidden>
+              <button class="tool-icon-btn active" type="button" data-layout="split" title="Split View"
+                aria-label="Split View">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M10 4v16" />
+                </svg>
+              </button>
+              <button class="tool-icon-btn" type="button" data-layout="list" title="List View" aria-label="List View">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+              <button class="tool-icon-btn" type="button" data-layout="grid" title="Grid View" aria-label="Grid View">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="4" width="7" height="7" rx="1" />
+                  <rect x="14" y="4" width="7" height="7" rx="1" />
+                  <rect x="3" y="13" width="7" height="7" rx="1" />
+                  <rect x="14" y="13" width="7" height="7" rx="1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-sub" id="toolbar-sub">
+            <span class="sub-chip" id="status-chip">Open to work</span>
+            <span class="sub-divider"></span>
+            <span class="sub-hint" id="toolbar-hint">Use <code>/</code> to search or click any folder</span>
+            <button class="filter-reset-btn" id="filter-reset-btn" type="button" hidden>Clear filter &times;</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Scrollable Workspace Content -->
+        <div class="content-body" id="content-body"></div>
+      </main>
+
+      <!-- Right Utility Rail (Zoho-style) -->
+      <aside class="right-rail" aria-label="Quick links">
+        <button class="r-ico" type="button" data-go="home" title="Home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+          </svg>
+        </button>
+        <a class="r-ico" id="rail-linkedin-link" href="#" target="_blank" rel="noopener" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+            <path
+              d="M4.98 3.5A2.5 2.5 0 1 1 2.5 6 2.5 2.5 0 0 1 4.98 3.5zM3 8.98h4v12H3zM9.5 8.98h3.8v1.64h.05a4.2 4.2 0 0 1 3.77-2.07c4.03 0 4.78 2.65 4.78 6.1v6.33h-4v-5.61c0-1.34-.02-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.71h-4z" />
+          </svg>
+        </a>
+        <a class="r-ico" id="rail-scholar-link" href="#" target="_blank" rel="noopener" title="Google Scholar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+          </svg>
+        </a>
+        <button class="r-ico has-dot" type="button" id="rail-book-btn" title="Book Appointment">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 10h18" />
+          </svg>
+        </button>
+        <div class="r-sep"></div>
+        <button class="r-ico" type="button" data-go="freelancing" title="Freelancing">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" />
+          </svg>
+        </button>
+        <button class="r-ico" type="button" data-go="research" title="Research Papers">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+            <path d="M14 3v6h6M9 13h6M9 17h4" />
+          </svg>
+        </button>
+        <button class="r-ico" type="button" data-go="contact" title="Contact">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 8l9 6 9-6" />
+          </svg>
+        </button>
+      </aside>
+    </div>
+
+    <!-- ==================== DESKTOP BOTTOM STATUS BAR ==================== -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <button class="status-item" type="button" data-go="home">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 17v5M9 3h6l1 7 3 3H5l3-3 1-7z" />
+          </svg>
+          My Pins
+        </button>
+        <button class="status-item" type="button" id="status-book-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          Book Appointment
+        </button>
+        <button class="status-item" type="button" data-go="contact">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+          </svg>
+          Contacts
+        </button>
+      </div>
+      <div class="status-right">
+        <span class="status-live"><span class="live-dot"></span> Open to work &amp; freelance</span>
+        <span class="status-copy">&copy; <span id="year"></span> <span id="footer-name"></span></span>
+      </div>
+    </footer>
+
+    <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+    <nav class="bottom-nav" aria-label="Primary">
+      <button type="button" data-go="home" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+        </svg>
+        Home
+      </button>
+      <button type="button" data-go="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+        </svg>
+        About
+      </button>
+      <button type="button" data-go="projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+        </svg>
+        Projects
+      </button>
+      <button type="button" data-go="freelancing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M2 20h20" />
+        </svg>
+        Freelancing
+      </button>
+      <button type="button" data-go="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 5h16v14H4z" />
+          <path d="M4 7l8 6 8-6" />
+        </svg>
+        Contact
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== APPOINTMENT & ENQUIRY MODAL ==================== -->
+  <div class="modal-backdrop" id="appointment-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="appointment-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="appointment-modal-title">Fix an Appointment</h3>
+          <p class="modal-sub">Share your work details and preferred time to discuss scope and charges.</p>
+        </div>
+        <button class="modal-close" type="button" id="appointment-modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="appointment-form" class="modal-form">
+        <div class="field">
+          <label for="appt-name">Your Name</label>
+          <input id="appt-name" name="name" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label for="appt-email">Your Email</label>
+          <input id="appt-email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="appt-date">Preferred Date</label>
+            <input id="appt-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="appt-time">Preferred Time</label>
+            <input id="appt-time" name="time" type="time" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="appt-details">Work Details</label>
+          <textarea id="appt-details" name="details" rows="3"
+            placeholder="Briefly describe the project or work you need done..." required></textarea>
+        </div>
+
+        <p class="form-note" id="appointment-feedback" hidden></p>
+
+        <div class="btn-row">
+          <button class="btn btn-gold btn-block" type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+
+</html>
