@@ -69,7 +69,7 @@ const researchPapers = [
    ======================================== */
 const experience = [
   // Sample entry — replace with your actual company details:
-  {
+ /* {
     type: "Full-Time", // optional label (defaults to "Full-Time")
     status: "Current", // optional: shows a green badge (leave "" for past roles)
     company: "Sample Tech Solutions Pvt. Ltd.",
@@ -78,7 +78,7 @@ const experience = [
     description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
     skills: ["Cybersecurity", "Networking", "Linux", "Python"],
     logo: "https://placehold.co/120x120/0f766e/ffffff?text=ST", // replace with your company logo URL
-  },
+  }, */
 ];
 
 const internships = [
