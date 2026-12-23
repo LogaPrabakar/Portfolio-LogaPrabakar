@@ -333,7 +333,7 @@ const leadership = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
   },
     {
-    eventName: "Sports - SILAMBAM",
+    eventName: "Sports - DHRONA'26",
     date: "February 2026",
     position: "Event Organizer and Trainer",
     image: "https://upload.wikimedia.org/wikipedia/commons/4/40/Silambam_vector.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", // replace with your event image URL
