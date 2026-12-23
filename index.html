@@ -4,6 +4,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f2630" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Loga Prabakar V S — Portfolio</title>
   <meta name="description"
     content="Interactive workspace portfolio of Loga Prabakar V S: projects, internships, certificates, research, freelancing, and achievements." />
@@ -39,7 +42,14 @@
 
       <!-- Global Search & Profile Actions -->
       <div class="topbar-right">
-        <div class="search-box">
+        <button class="icon-btn mobile-search-btn" id="mobile-search-btn" type="button" aria-label="Toggle search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+        <div class="search-box" id="search-box">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
             aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -129,6 +139,21 @@
 
       <!-- Dark Folder Sidebar -->
       <nav class="sidebar" id="sidebar" aria-label="Portfolio folders">
+        <!-- Mobile Drawer Header -->
+        <div class="drawer-header">
+          <div class="drawer-brand">
+            <img id="drawer-avatar" src="/profile.jpg" alt="Profile" />
+            <div class="drawer-brand-text">
+              <strong id="drawer-name">Portfolio</strong>
+              <span>Open to work</span>
+            </div>
+          </div>
+          <button class="icon-btn drawer-close-btn" id="mobile-sidebar-close" type="button" aria-label="Close navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
         <!-- Yellow "New Mail"-style Split Action Button -->
         <div class="compose-wrap">
           <div class="compose-split">
@@ -351,38 +376,48 @@
     <!-- ==================== MOBILE BOTTOM NAV ==================== -->
     <nav class="bottom-nav" aria-label="Primary">
       <button type="button" data-go="home" class="active">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
-        </svg>
-        Home
+        <span class="bnav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+          </svg>
+        </span>
+        <span class="bnav-lbl">Home</span>
       </button>
       <button type="button" data-go="about">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
-        </svg>
-        About
+        <span class="bnav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+          </svg>
+        </span>
+        <span class="bnav-lbl">About</span>
       </button>
       <button type="button" data-go="projects">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="7" width="18" height="13" rx="2" />
-          <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
-        </svg>
-        Projects
+        <span class="bnav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+          </svg>
+        </span>
+        <span class="bnav-lbl">Projects</span>
       </button>
       <button type="button" data-go="freelancing">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="12" rx="2" />
-          <path d="M2 20h20" />
-        </svg>
-        Freelancing
+        <span class="bnav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" />
+          </svg>
+        </span>
+        <span class="bnav-lbl">Freelance</span>
       </button>
       <button type="button" data-go="contact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 5h16v14H4z" />
-          <path d="M4 7l8 6 8-6" />
-        </svg>
-        Contact
+        <span class="bnav-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 5h16v14H4z" />
+            <path d="M4 7l8 6 8-6" />
+          </svg>
+        </span>
+        <span class="bnav-lbl">Contact</span>
       </button>
     </nav>
   </div>
