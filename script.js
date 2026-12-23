@@ -371,29 +371,45 @@ const freelancingProjects = [
   // Sample entries — replace with your actual freelance projects:
   // Note: `image` and `productUrl` (live link) are both optional; leave "" to hide.
   {
-    name: "Business Portfolio & Booking Website",
-    work: "Designed and developed a responsive business website with service listings, contact form, and mobile-first layout for a local client.",
+    name: "Chit Fund Management Software",
+    work: "Designed and developed a responsive web-based platform for managing chit fund operations, featuring member management, payment tracking, financial records, and an intuitive user interface.",
     duration: "2 Weeks",
-    stack: ["HTML", "CSS", "JavaScript", "Netlify"],
-    image: "https://placehold.co/800x450/222933/ebd02e?text=Portfolio+%26+Booking+Site", // replace with your preview image URL
-    productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Netlify"],
+    image: "https://www.globalbizsoft.in/images/it_service/Chit-Fund-Software.jpg", // replace with your preview image URL
+   // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
   {
-    name: "E-Commerce Admin Dashboard",
-    work: "Built a full-stack web dashboard for managing products, orders, inventory tracking, and basic sales analytics with secure login.",
-    duration: "4 Weeks",
+    name: "CTF Platform",
+    work: "Developed a full-stack Capture The Flag (CTF) cybersecurity platform inspired by picoCTF, featuring challenge management, flag submission, user participation, and an admin dashboard for managing challenges and competitions.",
+    duration: "12 Days",
     stack: ["React", "Node.js", "Express", "MongoDB"],
-    image: "https://placehold.co/800x450/1f2630/4aa8ff?text=E-Commerce+Dashboard", // replace with your preview image URL
-    productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
+    image: "https://kodestree.com/wp-content/uploads/2026/09/ctf-training-course-113222604129453m-53388527722811_m-1.webp", // replace with your preview image URL
+    // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
   {
+    name: "Financial Audit & Data Management – Total Energy Gas Agency",
+    work: "Performed financial auditing and data verification for a gas agency using Microsoft Excel and Tally. Worked with financial records, transaction data, account reconciliation, error identification, and data accuracy checks to support reliable financial reporting.",
+    duration: "8 days",
+    stack: ["Microsoft Excel", "Tally", "Financial Auditing", "Data Analysis"],
+    image: "https://365financialanalyst.com/wp-content/uploads/2021/08/Audit-Reports_thumb-1024x683.jpg", // replace with your preview image URL
+    // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
+  },
+    /*{
     name: "Website Security Audit & Hardening",
     work: "Performed vulnerability assessment, fixed common OWASP issues, configured security headers, and delivered a remediation report.",
     duration: "1 Week",
     stack: ["Cybersecurity", "OWASP", "Linux", "Python"],
     image: "https://placehold.co/800x450/181e26/3ddc97?text=Security+Audit+%26+Hardening", // replace with your preview image URL
     productUrl: "", // optional: leave "" if there is no hosted link
-  },
+  },*/
+     /*{
+    name: "Website Security Audit & Hardening",
+    work: "Performed vulnerability assessment, fixed common OWASP issues, configured security headers, and delivered a remediation report.",
+    duration: "1 Week",
+    stack: ["Cybersecurity", "OWASP", "Linux", "Python"],
+    image: "https://placehold.co/800x450/181e26/3ddc97?text=Security+Audit+%26+Hardening", // replace with your preview image URL
+    productUrl: "", // optional: leave "" if there is no hosted link
+  },*/
 ];
 
 /* ========================================
