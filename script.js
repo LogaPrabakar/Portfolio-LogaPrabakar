@@ -784,15 +784,20 @@ function updateToolbar(itemCount = 0) {
   const resetBtn = $("#filter-reset-btn");
   resetBtn.hidden = !hasFilter;
 
-  const hint = $("#toolbar-hint");
-  if (state.activeTag && state.search.trim()) {
-    hint.innerHTML = `Filtered by tag <code>${esc(state.activeTag)}</code> &amp; search <code>${esc(state.search.trim())}</code>`;
-  } else if (state.activeTag) {
-    hint.innerHTML = `Tag: <code>${esc(state.activeTag)}</code>`;
+ const hint = $("#toolbar-hint");
+ const divider = $("#toolbar-sub .sub-divider");
+ if (state.activeTag && state.search.trim()) {
+ hint.innerHTML = `Filtered by tag <code>${esc(state.activeTag)}</code> &amp; search <code>${esc(state.search.trim())}</code>`;
+ if (divider) divider.hidden = false;
+ } else if (state.activeTag) {
+hint.innerHTML = `Tag: <code>${esc(state.activeTag)}</code>`;
+  if (divider) divider.hidden = false;
   } else if (state.search.trim()) {
-    hint.innerHTML = `Showing matches for <code>${esc(state.search.trim())}</code>`;
-  } else {
-    hint.innerHTML = `Press <code>/</code> to search &middot; Use <code>&uarr;&darr;</code> in lists`;
+     hint.innerHTML = `Showing matches for <code>${esc(state.search.trim())}</code>`;
+     if (divider) divider.hidden = false;
+   } else {
+     hint.innerHTML = "";
+     if (divider) divider.hidden = true;
   }
 
   $("#search-clear").hidden = !state.search.length;
