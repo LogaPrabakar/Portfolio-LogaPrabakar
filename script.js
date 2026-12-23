@@ -70,12 +70,12 @@ const researchPapers = [
 const experience = [
   // Sample entry — replace with your actual company details:
   {
-    // type: "Full-Time", // optional label (defaults to "Full-Time")
-    // status: "Current", // optional: shows a green badge (leave "" for past roles)
+     type: "Full-Time", // optional label (defaults to "Full-Time")
+    status: "Current", // optional: shows a green badge (leave "" for past roles)
     company: "Infinite Computer Solutions",
     role: "Tech Support",
-    // duration: "Dec 2026 - Present",
-    // description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
+    duration: "Dec 2026 - Present",
+    description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
     skills: ["Cybersecurity", "Networking", "OS", "Cloud"], //,"Hardware/Software Troubleshooting", "Ticketing/Documentation","Python",
     logo: "https://media.licdn.com/dms/image/v2/D560BAQGkLZR5zzAI3g/company-logo_200_200/B56aI75C4DKsAM-/0/1796301139663/infinite_computer_solutions_logo?e=2147483647&v=beta&t=aWtbRUykwa_yagQ_AzbitNZIKGUiDbYD0dUOaXfu8lI", // replace with your company logo URL
   },
