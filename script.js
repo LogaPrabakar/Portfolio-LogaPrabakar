@@ -70,12 +70,11 @@ const researchPapers = [
 const experience = [
   // Sample entry — replace with your actual company details:
   {
-     type: "Full-Time", // optional label (defaults to "Full-Time")
-    status: "Current", // optional: shows a green badge (leave "" for past roles)
+    // status: "Current", // optional: shows a green badge (leave "" for past roles)
     company: "Infinite Computer Solutions",
     role: "Tech Support",
-    duration: "Dec 2026 - Present",
-    description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
+    // duration: "Dec 2026 - Present",
+    // description: "Working on network security monitoring, vulnerability assessments, and secure application development.",
     skills: ["Cybersecurity", "Networking", "OS", "Cloud"], //,"Hardware/Software Troubleshooting", "Ticketing/Documentation","Python",
     logo: "https://media.licdn.com/dms/image/v2/D560BAQGkLZR5zzAI3g/company-logo_200_200/B56aI75C4DKsAM-/0/1796301139663/infinite_computer_solutions_logo?e=2147483647&v=beta&t=aWtbRUykwa_yagQ_AzbitNZIKGUiDbYD0dUOaXfu8lI", // replace with your company logo URL
   },
@@ -487,7 +486,7 @@ function buildAllItems() {
     items.push({
       id: `experience-${idx}`,
       category: "experience",
-      categoryLabel: e.type || "Full-Time",
+      categoryLabel: e.type || "",
       color: VIEW_META.experience.color,
       title: e.role,
       sender: e.company,
@@ -1024,7 +1023,7 @@ function renderMailRow(item, selectable = true) {
         <div class="row-subject">${esc(item.title)}</div>
         ${item.description ? `<div class="row-snippet">${esc(item.description)}</div>` : ""}
         <div class="row-meta">
-          <span class="cat-chip">${esc(item.categoryLabel)}</span>
+          ${item.categoryLabel ? `<span class="cat-chip">${esc(item.categoryLabel)}</span>` : ""}
           ${statusHtml}
           ${extraTags}
         </div>
@@ -1053,7 +1052,7 @@ function renderGridCard(item) {
     <article class="grid-card">
       ${item.image ? `<img class="grid-card-img" src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />` : ""}
       <div class="grid-card-top">
-        <span class="cat-chip">${esc(item.categoryLabel)}</span>
+        ${item.categoryLabel ? `<span class="cat-chip">${esc(item.categoryLabel)}</span>` : ""}
         ${statusHtml || `<span class="row-date">${esc(item.meta)}</span>`}
       </div>
       ${item.logo
@@ -1089,7 +1088,7 @@ function renderReadingPane(item) {
     <button class="btn btn-ghost detail-back-btn" type="button" id="detail-back-btn">&larr; Back to list</button>
     <div class="detail-header">
       <div class="detail-tags-top">
-        <span class="cat-chip">${esc(item.categoryLabel)}</span>
+        ${item.categoryLabel ? `<span class="cat-chip">${esc(item.categoryLabel)}</span>` : ""}
         ${statusHtml}
       </div>
       <h2 class="detail-title">${esc(item.title)}</h2>
