@@ -329,7 +329,7 @@ const leadership = [
   {
     eventName: "World of Networkig Catalyst'25",
     date: "August 2025",
-    position: "Trainer & Host",
+    position: "Trainer and Host",
     image: "https://thrivenextgen.com/wp-content/uploads/AdobeStock_162765779_45-scaled.webp", // replace with your event image URL
   },
   {
