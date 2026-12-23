@@ -302,18 +302,66 @@ const achievements = [
    ======================================== */
 const leadership = [
   // Sample entries — replace with your actual leadership events & image URLs:
+   {
+    eventName: "NSS - National Service Scheme",
+    date: "March 2024",
+    position: "Event Organizer & Finance Management",
+    image: "https://www.manoramayearbook.in/content/dam/yearbook/learn/world/images/2022/sept/nss.jpg", // replace with your event image URL
+  },
+    {
+    eventName: "Tamil Mandram",
+    date: "February 2025",
+    position: "Volunteer & Overall Coordinator",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
+  },
   {
-    eventName: "WiCyS Student Chapter — Cybersecurity Workshop",
+    eventName: "WiCyS Student Chapter",
+    date: "April 2025",
+    position: "Member",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV2j24qiiwu2003evZToghfCT_NaJMBq0Ec7E8iRo_dw&s=10", // replace with your event image URL
+  },
+    {
+    eventName: "World of Networkig Catalyst'25",
+    date: "August 2025",
+    position: "Trainer & Host",
+    image: "https://thrivenextgen.com/wp-content/uploads/AdobeStock_162765779_45-scaled.webp", // replace with your event image URL
+  },
+    {
+    eventName: "Tamil Mandram - Kavithanjali",
     date: "February 2026",
-    position: "Student Coordinator",
-    image: "https://placehold.co/800x450/222933/ebd02e?text=Cybersecurity+Workshop", // replace with your event image URL
+    position: "Event Organizer & Overall Coordinator",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
   },
-  {
-    eventName: "National Level CTF & Networking Bootcamp",
-    date: "October 2025",
+    {
+    eventName: "Sports - SILAMBAM",
+    date: "February 2026",
+    position: "Event Organizer and Trainer",
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/40/Silambam_vector.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", // replace with your event image URL
+  },
+    {
+    eventName: "CTF Hackathon",
+    date: "April 2026",
     position: "Event Organizer",
-    image: "https://placehold.co/800x450/1f2630/4aa8ff?text=CTF+%26+Networking+Bootcamp", // replace with your event image URL
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvs6wqb3huBvWZ0uxoCc4OUopVVkLBFyrkVVWS1wNSe487Fxx4F1Popa8&s=10", // replace with your event image URL
   },
+   {
+    eventName: "Cybersecurity COE",
+    date: "September 2026",
+    position: "Project Evaluator",
+    image: "https://optimizory.com/assets/img/tech-talk-blog/uses-of-project.jpg", // replace with your event image URL
+  },
+  /* {
+    eventName: "Tamil Mandram",
+    date: "October 2024",
+    position: "Event Organizer",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
+  }, */
+   /* {
+    eventName: "Tamil Mandram",
+    date: "October 2024",
+    position: "Event Organizer",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCIE-AnduVpgbQIp1pHzwHQFt9rqoWNTnYjB3atzPK8A&s=10", // replace with your event image URL
+  }, */
 ];
 
 /* ========================================
