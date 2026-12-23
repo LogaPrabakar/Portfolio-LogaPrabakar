@@ -370,11 +370,19 @@ const leadership = [
 const freelancingProjects = [
   // Sample entries — replace with your actual freelance projects:
   // Note: `image` and `productUrl` (live link) are both optional; leave "" to hide.
-  {
+   {
+    name: "Financial Audit & Data Management – Total Energy Gas Agency",
+    work: "Performed financial auditing and data verification for a gas agency using Microsoft Excel and Tally. Worked with financial records, transaction data, account reconciliation, error identification, and data accuracy checks to support reliable financial reporting.",
+    duration: "8 days",
+    stack: ["Microsoft Excel", "Tally", "Financial Auditing", "Data Analysis"],
+    image: "https://365financialanalyst.com/wp-content/uploads/2021/08/Audit-Reports_thumb-1024x683.jpg", // replace with your preview image URL
+    // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
+  },
+   {
     name: "Chit Fund Management Software",
     work: "Designed and developed a responsive web-based platform for managing chit fund operations, featuring member management, payment tracking, financial records, and an intuitive user interface.",
     duration: "2 Weeks",
-    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Netlify"],
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js"],
     image: "https://www.globalbizsoft.in/images/it_service/Chit-Fund-Software.jpg", // replace with your preview image URL
    // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
@@ -384,14 +392,6 @@ const freelancingProjects = [
     duration: "12 Days",
     stack: ["React", "Node.js", "Express", "MongoDB"],
     image: "https://kodestree.com/wp-content/uploads/2026/09/ctf-training-course-113222604129453m-53388527722811_m-1.webp", // replace with your preview image URL
-    // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
-  },
-  {
-    name: "Financial Audit & Data Management – Total Energy Gas Agency",
-    work: "Performed financial auditing and data verification for a gas agency using Microsoft Excel and Tally. Worked with financial records, transaction data, account reconciliation, error identification, and data accuracy checks to support reliable financial reporting.",
-    duration: "8 days",
-    stack: ["Microsoft Excel", "Tally", "Financial Auditing", "Data Analysis"],
-    image: "https://365financialanalyst.com/wp-content/uploads/2021/08/Audit-Reports_thumb-1024x683.jpg", // replace with your preview image URL
     // productUrl: "https://example.com", // optional: live hosted link (leave "" to hide)
   },
     /*{
