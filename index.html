@@ -437,14 +437,21 @@
         </button>
       </div>
 
-      <form id="appointment-form" class="modal-form">
+      <form id="appointment-form" class="modal-form" method="POST" accept-charset="UTF-8">
+        <input type="hidden" name="_subject" id="appt-subject" value="Freelancing Appointment Request" />
+        <input type="hidden" name="_replyto" id="appt-replyto" value="" />
+        <div class="hp-field" aria-hidden="true">
+          <label for="appt-gotcha">Leave this field empty</label>
+          <input id="appt-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="field">
           <label for="appt-name">Your Name</label>
-          <input id="appt-name" name="name" type="text" placeholder="Enter your name" required />
+          <input id="appt-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required />
         </div>
         <div class="field">
           <label for="appt-email">Your Email</label>
-          <input id="appt-email" name="email" type="email" placeholder="you@example.com" required />
+          <input id="appt-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"
+            autocapitalize="none" spellcheck="false" inputmode="email" required />
         </div>
         <div class="field-row">
           <div class="field">
@@ -462,10 +469,13 @@
             placeholder="Briefly describe the project or work you need done..." required></textarea>
         </div>
 
-        <p class="form-note" id="appointment-feedback" hidden></p>
+        <p class="form-note" id="appointment-feedback" role="status" aria-live="polite" hidden></p>
 
-        <div class="btn-row">
-          <button class="btn btn-gold btn-block" type="submit">Submit</button>
+        <div class="btn-row modal-btn-row">
+          <button class="btn btn-gold btn-block" id="appointment-submit-btn" type="submit">Submit</button>
+          <button class="btn btn-ghost btn-block" id="appointment-direct-btn" type="button" hidden>
+            Send Directly (No Background Request)
+          </button>
         </div>
       </form>
     </div>
