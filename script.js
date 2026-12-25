@@ -244,7 +244,7 @@ const projects = [
     live: "",
   },
   {
-    name: "Grivance App",
+    name: "Grievance App",
     image: "https://cdn.prod.website-files.com/63135f0b6c1bca50e76ef01d/67ade5d9410a56c15c5b724d_Frame%201321.png",
     description: "Hostel grievance management Web Application.",
     technologies: ["MERN Stack"],
@@ -256,7 +256,7 @@ const projects = [
     technologies: ["MERN Stack"],
   },
   {
-    name: "Epance Tracker",
+    name: "Expense Tracker",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfWTq_r_Hjhx5TEiBQpShxwezaHtVBm6Q1XGjc_kiYAneUCREhh69lOTRw&s=10",
     description: "Expance Tracker to manage our daily expances.",
     technologies: ["MERN Stack"],
