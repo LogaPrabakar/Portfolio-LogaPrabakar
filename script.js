@@ -24,7 +24,7 @@ const portfolioData = {
   // Obfuscated (salted XOR + Base64) to deter simple scrapers from reading raw strings in source.
   // Note: client-side JS cannot provide true secrecy against DevTools or network inspection.
   _emailEnc: "IDhERlxjfX4qNUtLWRRpFxBof9DdwPehrKCnsJzQsOCj",
-  _formspreeEnc: "JCNXV18rMzMtMVhUBBJoQEV0JdqRw5i/p7Oo/5HF/w==",
+  _formspreeEnc: "JCNXV18rMzMtMVhUBBJoQEV0JdqRw5i/rKKp6JjC5w==",
   phone: "9698834366", // leave "" to hide the phone row
   appointmentUrl: "", // optional: Calendly / Google Calendar booking link (leave "" to use the built-in enquiry form)
 };
@@ -1244,18 +1244,28 @@ function setMobileSearchOpen(open) {
 /* --- Appointment Modal (Formspree) --- */
 function openAppointmentModal() {
   closeMobileSidebar();
+  const dropdown = $("#compose-dropdown");
+  if (dropdown) {
+    dropdown.hidden = true;
+    $("#compose-menu-btn")?.setAttribute("aria-expanded", "false");
+  }
   if (portfolioData.appointmentUrl) {
     window.open(portfolioData.appointmentUrl, "_blank", "noopener");
     return;
   }
   const modal = $("#appointment-modal");
   const feedback = $("#appointment-feedback");
+  const directBtn = $("#appointment-direct-btn");
   if (!modal) return;
   feedback.hidden = true;
   feedback.classList.remove("is-error");
+  if (directBtn) directBtn.hidden = true;
   modal.hidden = false;
   document.body.classList.add("modal-open");
-  $("#appt-name")?.focus();
+  modal.querySelector(".modal-card")?.scrollTo(0, 0);
+  if (!isMobileViewport()) {
+    $("#appt-name")?.focus();
+  }
 }
 
 function initAppointmentModal() {
@@ -1263,13 +1273,118 @@ function initAppointmentModal() {
   const closeBtn = $("#appointment-modal-close");
   const form = $("#appointment-form");
   const feedback = $("#appointment-feedback");
-  const submitBtn = form?.querySelector('button[type="submit"]');
+  const submitBtn = $("#appointment-submit-btn") || form?.querySelector('button[type="submit"]');
+  const directBtn = $("#appointment-direct-btn");
+  const subjectInput = $("#appt-subject");
+  const replyToInput = $("#appt-replyto");
+  const gotchaInput = $("#appt-gotcha");
   if (!modal || !closeBtn || !form || !submitBtn) return;
 
-  const setFeedback = (msg, isError = false) => {
+  const endpoint = _decodeValue(portfolioData._formspreeEnc);
+  if (endpoint) {
+    form.setAttribute("action", endpoint);
+    form.setAttribute("method", "POST");
+  }
+
+  let isSubmitting = false;
+  let allowNativeSubmit = false;
+  const originalLabel = submitBtn.textContent;
+
+  const setFeedback = (msg, isError = false, showDirectFallback = false) => {
     feedback.textContent = msg;
     feedback.classList.toggle("is-error", isError);
     feedback.hidden = false;
+    if (directBtn) {
+      directBtn.hidden = !showDirectFallback;
+    }
+  };
+
+  const syncHiddenMeta = () => {
+    const name = $("#appt-name").value.trim();
+    const email = $("#appt-email").value.trim();
+    if (subjectInput) {
+      subjectInput.value = name
+        ? `Freelancing Appointment Request — ${name}`
+        : "Freelancing Appointment Request";
+    }
+    if (replyToInput) {
+      replyToInput.value = email;
+    }
+  };
+
+  const fetchWithTimeout = async (url, options, timeoutMs) => {
+    if (typeof AbortController === "undefined") {
+      return fetch(url, options);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const buildPayload = (asFormData = false) => {
+    const name = $("#appt-name").value.trim();
+    const email = $("#appt-email").value.trim();
+    const date = $("#appt-date").value;
+    const time = $("#appt-time").value;
+    const details = $("#appt-details").value.trim();
+    const subject = `Freelancing Appointment Request — ${name}`;
+
+    // Use FormData or URLSearchParams (NOT JSON) so the browser sends a
+    // CORS simple request with no OPTIONS preflight — avoids flaky network errors.
+    const container = asFormData ? new FormData() : new URLSearchParams();
+    container.append("name", name);
+    container.append("email", email);
+    container.append("date", date);
+    container.append("time", time);
+    container.append("details", details);
+    container.append("_subject", subject);
+    container.append("_replyto", email);
+    if (gotchaInput?.value) {
+      container.append("_gotcha", gotchaInput.value);
+    }
+    return container;
+  };
+
+  const submitToFormspree = async () => {
+    const attempts = [
+      { asFormData: false, timeoutMs: 15000 },
+      { asFormData: true, timeoutMs: 20000 },
+    ];
+
+    let lastError = null;
+    for (let i = 0; i < attempts.length; i++) {
+      if (i > 0) {
+        if (navigator.onLine === false) break;
+        submitBtn.textContent = "Retrying...";
+        await new Promise((resolve) => setTimeout(resolve, 900));
+      }
+
+      try {
+        const res = await fetchWithTimeout(
+          endpoint,
+          {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: buildPayload(attempts[i].asFormData),
+          },
+          attempts[i].timeoutMs
+        );
+
+        // Retry once on transient gateway/server errors
+        if ((res.status === 502 || res.status === 503 || res.status === 504) && i === 0) {
+          lastError = new Error(`Temporary server error (${res.status})`);
+          continue;
+        }
+        return { res, error: null };
+      } catch (err) {
+        lastError = err;
+      }
+    }
+    return { res: null, error: lastError };
   };
 
   const closeModal = () => {
@@ -1285,48 +1400,94 @@ function initAppointmentModal() {
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
 
+  if (directBtn) {
+    directBtn.addEventListener("click", () => {
+      if (!form.reportValidity() || !endpoint) return;
+      syncHiddenMeta();
+      directBtn.disabled = true;
+      directBtn.textContent = "Sending...";
+      allowNativeSubmit = true;
+      if (typeof form.requestSubmit === "function") {
+        form.requestSubmit();
+      } else {
+        form.submit();
+      }
+    });
+  }
+
   form.addEventListener("submit", async (e) => {
+    if (allowNativeSubmit) {
+      allowNativeSubmit = false;
+      syncHiddenMeta();
+      return;
+    }
+
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (isSubmitting || !form.reportValidity()) return;
 
-    const endpoint = _decodeValue(portfolioData._formspreeEnc);
-    const payload = {
-      name: $("#appt-name").value.trim(),
-      email: $("#appt-email").value.trim(),
-      date: $("#appt-date").value,
-      time: $("#appt-time").value,
-      details: $("#appt-details").value.trim(),
-      _subject: `Freelancing Appointment Request — ${$("#appt-name").value.trim()}`,
-    };
+    // Silent drop if honeypot was filled by a bot
+    if (gotchaInput?.value) {
+      form.reset();
+      setFeedback("Appointment request submitted successfully! I will get back to you via email.");
+      return;
+    }
 
-    const originalLabel = submitBtn.textContent;
+    if (!endpoint) {
+      setFeedback("Form endpoint is not configured right now. Please contact me via email.", true);
+      return;
+    }
+
+    if (navigator.onLine === false) {
+      setFeedback("You appear to be offline. Please check your internet connection and try again.", true);
+      return;
+    }
+
+    syncHiddenMeta();
+    isSubmitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting...";
     feedback.hidden = true;
+    if (directBtn) {
+      directBtn.hidden = true;
+      directBtn.disabled = false;
+      directBtn.textContent = "Send Directly (No Background Request)";
+    }
 
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const { res, error } = await submitToFormspree();
 
-      if (res.ok) {
-        form.reset();
-        setFeedback("Appointment request submitted successfully! I will get back to you via email.");
+      if (res) {
+        if (res.ok) {
+          form.reset();
+          setFeedback("Appointment request submitted successfully! I will get back to you via email.");
+        } else if (res.status === 429) {
+          setFeedback("Too many submissions right now. Please wait a moment and try again.", true);
+        } else {
+          const data = await res.json().catch(() => null);
+          const msg =
+            data?.errors?.map((err) => err.message).filter(Boolean).join(", ") ||
+            data?.error ||
+            "Could not submit your request. Please try again.";
+          const offerFallback = res.status === 403 || res.status === 405 || res.status === 415 || res.status >= 500;
+          setFeedback(msg, true, offerFallback);
+        }
+      } else if (navigator.onLine === false) {
+        setFeedback("You appear to be offline. Please check your internet connection and try again.", true);
+      } else if (error?.name === "AbortError") {
+        setFeedback(
+          "Request timed out on a slow connection. Please try again or tap 'Send Directly' below.",
+          true,
+          true
+        );
       } else {
-        const data = await res.json().catch(() => null);
-        const msg =
-          data?.errors?.map((err) => err.message).join(", ") ||
-          "Could not submit your request. Please try again.";
-        setFeedback(msg, true);
+        setFeedback(
+          "Could not submit in the background (often caused by a weak connection, VPN, or ad blocker). Tap 'Send Directly' below to send your request.",
+          true,
+          true
+        );
       }
-    } catch {
-      setFeedback("Network error. Please check your connection and try again.", true);
     } finally {
+      isSubmitting = false;
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
     }
