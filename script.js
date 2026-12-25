@@ -215,51 +215,56 @@ const projects = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6fsZne3wI1YMeXg1OoFfdJ3CfzQGSz_F8e7VwCGxtQy3CyhhyZH3oMwVl&s=10",
     description: "Capture The Flag platform for cybersecurity competitions.",
     technologies: ["MERN Stack", "CyberSecurity"],
+   /* live: "", */
   },
   {
     name: "SilentN0te",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAnwJQVBAygrrGANBhNEX5qye1kU1dumoVb1nSsaXj9UE3IAPRwcGeDfvW&s=10",
     description: "Audio Steganography Tool.",
     technologies: ["Python", "Linux"],
+   /* live: "", */
   },
   {
     name: "DIRB, DIRSEARCH & UNISCAN – DIRECTORY BRUTE-FORCING",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgz3u-lYeyBaPXDWYduI1DvkVdNY-RmCqfG4nAyt5oIQCRyvai6LI9v2R2&s=10",
     description: "A Cybersecurity tool for Directory Bruteforce.",
     technologies: ["MERN Stack"],
-    live: "",
+    /* live: "", */
   },
   {
     name: "Evil-Twin Wi-fi Detector",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLMfkl60krwOcLGrWzTX6DlTfFIxgYrQ9GahzdZtLpOejlv6E9-ob5zS4&s=10",
     description: "A IoT based device for detecting Evil-Twin Wi-fi attacks.",
     technologies: ["ESP 32", "Arduino Framework", "Arduino code"],
-    live: "",
+    /* live: "", */
   },
   {
     name: "Threat Detection in Cybersecurity Using AI",
     image: "https://www.onec1.com/hs-fs/hubfs/website-images/C1_Highlight_AI-Driven_Threat_Detection.jpg?width=1201&height=828&name=C1_Highlight_AI-Driven_Threat_Detection.jpg",
     description: "AI-powered system for detecting cyber attacks in local networks.",
     technologies: ["Python", "Machine Learning", "NumPy", "Pandas"],
-    live: "",
+    /* live: "", */
   },
   {
     name: "Grievance App",
     image: "https://cdn.prod.website-files.com/63135f0b6c1bca50e76ef01d/67ade5d9410a56c15c5b724d_Frame%201321.png",
     description: "Hostel grievance management Web Application.",
     technologies: ["MERN Stack"],
+   /* live: "", */
   },
   {
     name: "RetailEdge",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE6_25pqJP-hy7phGu6TwwY1Rg0exKStMkGEaut5_uaQ&s=10",
     description: "Retail management Web Application for Shop Owners.",
     technologies: ["MERN Stack"],
+   /* live: "", */
   },
   {
     name: "Expense Tracker",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfWTq_r_Hjhx5TEiBQpShxwezaHtVBm6Q1XGjc_kiYAneUCREhh69lOTRw&s=10",
     description: "Expance Tracker to manage our daily expances.",
     technologies: ["MERN Stack"],
+    /* live: "", */
   },
 ];
 
