@@ -1832,6 +1832,8 @@ body.modal-open {
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1879,10 +1881,21 @@ body.modal-open {
   gap: 12px;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .field {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .field-row {
@@ -1902,6 +1915,8 @@ body.modal-open {
 .field input,
 .field textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 9px 11px;
   border: 1px solid #d1d8e2;
   border-radius: 7px;
@@ -1909,6 +1924,12 @@ body.modal-open {
   color: var(--text);
   font-size: 0.88rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input[type="date"],
+.field input[type="time"] {
+  min-height: 42px;
+  line-height: 1.25;
 }
 
 .field input:focus,
@@ -1925,13 +1946,27 @@ body.modal-open {
 
 .form-note {
   margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  background: var(--success-soft);
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--success);
 }
 
 .form-note.is-error {
+  border-color: rgba(217, 48, 37, 0.25);
+  background: rgba(217, 48, 37, 0.08);
   color: var(--danger);
+}
+
+.modal-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
 }
 
 /* ==================== RESPONSIVE ==================== */
@@ -2633,12 +2668,13 @@ body.modal-open {
 
   .modal-card {
     max-width: 100%;
+    max-height: 92svh;
     max-height: 92dvh;
     border-radius: 20px 20px 0 0;
     border-left: 0;
     border-right: 0;
     border-bottom: 0;
-    padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 18px calc(24px + env(safe-area-inset-bottom, 0px));
   }
 
   .modal-card::before {
@@ -2657,6 +2693,11 @@ body.modal-open {
     /* prevents iOS Safari auto-zoom on focus */
     padding: 11px 12px;
     border-radius: 10px;
+  }
+
+  .field input[type="date"],
+  .field input[type="time"] {
+    min-height: 46px;
   }
 
   .modal-form .btn {
